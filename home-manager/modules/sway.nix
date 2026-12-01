@@ -25,9 +25,6 @@
         size = 12.0;
       };
       output = {
-        "*" = {
-          bg = "/home/akdeniz/Pictures/wallpaper/redsunset.jpg fill";
-        };
         "HDMI-A-2" = {
           mode = "1920x1080@60Hz";
           pos = "0 0";
@@ -39,7 +36,11 @@
         };
       };
       terminal = "ghostty";
-      menu = "fuzzel";
+      menu = "noctalia msg panel-toggle launcher";
+
+      startup = [
+        { command = "noctalia"; }
+      ];
 
       input = {
         "type:keyboard" = {
@@ -67,7 +68,6 @@
         "type:tablet_tool" = {
           map_to_output = "eDP-1";
         };
-
       };
 
       keybindings = lib.mkOptionDefault {
@@ -111,20 +111,26 @@
         "Mod3+F10" =
           "exec ${pkgs.bash}/bin/bash -c 'cur=$(${pkgs.brightnessctl}/bin/brightnessctl -d tpacpi::kbd_backlight g); next=$(( (cur + 1) % 3 )); ${pkgs.brightnessctl}/bin/brightnessctl -d tpacpi::kbd_backlight s $next'";
 
-        "Mod3+space" = "exec fuzzel";
-        "Mod3+v" = "exec fuzzel-clip";
-        "Mod3+z" = "exec fuzzel-files";
-        "Mod3+c" = "exec fuzzel-calc";
-        "Mod3+period" = "exec fuzzel-emoji";
+        "Mod3+space" = "exec noctalia msg panel-toggle launcher";
+        "Mod3+Shift+k" = "exec noctalia msg panel-toggle control-center";
 
         "Mod3+a" = "workspace prev";
         "Mod3+d" = "workspace next";
         "Mod3+q" = "kill";
       };
+
       window = {
         border = 2;
         titlebar = false;
         hideEdgeBorders = "smart";
+        commands = [
+          {
+            command = "floating enable";
+            criteria = {
+              app_id = "dev.noctalia.Noctalia";
+            };
+          }
+        ];
       };
 
       floating = {
