@@ -1,37 +1,6 @@
 { ... }:
 
 {
-  programs.nushell = {
-    enable = true;
-    shellAliases = {
-      vim = "nvim";
-      hm = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
-      fullcharge = "sudo tlp fullcharge BAT0";
-      kit-vpn = "sudo openvpn --config ~/VPN/kit-split.ovpn";
-    };
-
-    environmentVariables = {
-      NH_FLAKE = "/home/akdeniz/dev/nixos";
-      NH_HOME_FLAKE = "/home/akdeniz/dev/nixos";
-    };
-
-    extraConfig = ''
-      $env.config = {
-        show_banner: false
-        cursor_shape: {
-          emacs: line
-          vi_insert: line
-          vi_normal: block
-        }
-      }
-    '';
-  };
-
-  programs.zoxide = {
-    enable = true;
-    enableNushellIntegration = true;
-  };
-
   programs.starship = {
     enable = true;
     enableNushellIntegration = true;
