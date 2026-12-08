@@ -97,19 +97,14 @@
 
         "Mod3+n" = "exec ${pkgs.wtype}/bin/wtype -M ctrl -k BackSpace -m ctrl";
 
-        "--locked XF86AudioRaiseVolume" =
-          "exec ${pkgs.wireplumber}/bin/wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+";
-        "--locked XF86AudioLowerVolume" =
-          "exec ${pkgs.wireplumber}/bin/wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-";
-        "--locked XF86AudioMute" =
-          "exec ${pkgs.wireplumber}/bin/wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
-        "--locked XF86AudioMicMute" =
-          "exec ${pkgs.wireplumber}/bin/wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle";
+        "--locked XF86AudioRaiseVolume" = "exec noctalia msg volume-up";
+        "--locked XF86AudioLowerVolume" = "exec noctalia msg volume-down";
+        "--locked XF86AudioMute" = "exec noctalia msg volume-mute";
+        "--locked XF86AudioMicMute" = "exec noctalia msg mic-mute";
 
-        "--locked XF86MonBrightnessUp" = "exec ${pkgs.brightnessctl}/bin/brightnessctl set +5%";
-        "--locked XF86MonBrightnessDown" = "exec ${pkgs.brightnessctl}/bin/brightnessctl set 5%-";
-        "Mod3+F10" =
-          "exec ${pkgs.bash}/bin/bash -c 'cur=$(${pkgs.brightnessctl}/bin/brightnessctl -d tpacpi::kbd_backlight g); next=$(( (cur + 1) % 3 )); ${pkgs.brightnessctl}/bin/brightnessctl -d tpacpi::kbd_backlight s $next'";
+        "--locked XF86MonBrightnessUp" = "exec noctalia msg brightness-up intel_backlight";
+        "--locked XF86MonBrightnessDown" = "exec noctalia msg brightness-down intel_backlight";
+        "Mod3+F10" = "exec noctalia msg keyboard-backlight-up";
 
         "Mod3+space" = "exec noctalia msg panel-toggle launcher";
         "Mod3+Shift+k" = "exec noctalia msg panel-toggle control-center";

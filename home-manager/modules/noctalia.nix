@@ -5,6 +5,7 @@
     noctalia
     brightnessctl
     wireplumber
+    pulseaudio
   ];
 
   xdg.configFile."noctalia/settings.toml".text = ''
